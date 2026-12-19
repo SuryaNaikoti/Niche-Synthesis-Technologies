@@ -497,41 +497,84 @@
 
 @media (max-width: 768px) {
   .hero {
-    padding: 16px;
+    height: 100svh;
+    min-height: 620px;
+    padding: 12px;
   }
 
   .hero-video-container video,
   .hero-video-container .hero-media-fallback {
-    object-position: 62% center;
+    object-position: 69% 46%;
+  }
+
+  .hero-gradient {
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.45) 0%,
+      rgba(0, 0, 0, 0.06) 28%,
+      rgba(0, 0, 0, 0.14) 52%,
+      rgba(0, 0, 0, 0.72) 76%,
+      rgba(0, 0, 0, 0.92) 100%
+    );
   }
 
   .hero-card {
-    border-radius: 1rem;
+    border-radius: 1.25rem;
   }
 
   .hero-content {
-    padding: 24px 16px;
+    padding: 28px 20px 30px;
+  }
+
+  .hero-grid {
+    gap: 14px;
   }
 
   .hero-title {
-    font-size: clamp(2.5rem, 11.5vw, 4.5rem);
+    font-size: clamp(2.55rem, 12.6vw, 4.25rem);
+    line-height: 0.92;
+    letter-spacing: -0.055em;
   }
 
   .hero-right {
-    gap: 28px;
+    gap: 22px;
+    padding-bottom: 0;
   }
 
-  .prisma-navbar-links {
-    gap: 12px;
+  .hero-description {
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 34ch;
+    color: rgba(222, 219, 200, 0.86);
   }
 
-  .prisma-navbar-links a {
-    font-size: 10px;
+  .hero-btn {
+    padding: 4px 4px 4px 0;
+  }
+
+  .hero-btn-text {
+    padding-left: 24px;
+    padding-right: 6px;
+    font-size: 15px;
+  }
+
+  .hero-btn-icon {
+    width: 38px;
+    height: 38px;
   }
 
   .prisma-navbar-inner {
-    padding: 8px 16px;
-    border-radius: 0 0 1rem 1rem;
+    padding: 10px 18px;
+    border-radius: 0 0 1.15rem 1.15rem;
+  }
+
+  .prisma-navbar-links {
+    gap: 14px;
+  }
+
+  .prisma-navbar-links a {
+    font-size: 11px;
+    letter-spacing: 0.01em;
   }
 
   .about {
@@ -563,5 +606,27 @@
   .feature-card-content {
     min-height: 400px;
     border-radius: 8px;
+  }
+}
+
+@media (max-width: 375px) {
+  .prisma-navbar-inner {
+    padding: 9px 12px;
+  }
+
+  .prisma-navbar-links {
+    gap: 10px;
+  }
+
+  .prisma-navbar-links a {
+    font-size: 10px;
+  }
+
+  .hero-content {
+    padding: 24px 16px 26px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.2rem, 11.8vw, 3rem);
   }
 }
