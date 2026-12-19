@@ -60,6 +60,10 @@ export function PrismaContact() {
       setError('Please enter a valid email address.');
       return;
     }
+    if (phone.trim() && !/^[+\d][\d\s\-()]{6,22}$/.test(phone.trim())) {
+      setError('Please enter a valid phone or WhatsApp number.');
+      return;
+    }
     if (description.trim().length < 10) {
       setError('Please share a brief project description (at least 10 characters).');
       return;

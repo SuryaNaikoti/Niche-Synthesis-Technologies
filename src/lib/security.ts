@@ -22,3 +22,10 @@ export function getSafeDisplayHost(raw: string | null | undefined): string {
     return '';
   }
 }
+
+export function getSafeEmailAddress(raw: string | null | undefined): string | null {
+  if (!raw || typeof raw !== 'string') return null;
+  const trimmed = raw.trim();
+  if (trimmed.length === 0 || trimmed.length > 180) return null;
+  return /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(trimmed) ? trimmed : null;
+}
