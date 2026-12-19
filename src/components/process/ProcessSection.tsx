@@ -4,48 +4,48 @@ import { PROCESS_STAGES, VALUE_PROPOSITIONS } from '../../data/technologies';
 export function ProcessSection() {
   return (
     <>
-      {/* Section 06: Our Approach */}
+      {/* Section 06: Our Approach (Light 60% surface) */}
       <section
         id="approach"
-        className="relative border-t border-white/10 bg-[#08090B] py-24 md:py-32"
+        className="relative border-t border-[#DDDAD0] bg-[#F3F2EE] py-24 md:py-28"
       >
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-2xl"
           >
-            <p className="font-mono text-xs tracking-[0.16em] text-[#969CA8] uppercase">
+            <p className="font-mono text-xs tracking-[0.16em] text-[#565E6B] uppercase">
               06 · Our approach
             </p>
             <h2
-              className="mt-4 font-display font-semibold tracking-[-0.03em] text-[#F5F6F8] leading-[1.06]"
-              style={{ fontSize: 'clamp(2.1rem, 4vw, 3.4rem)' }}
+              className="mt-4 font-display font-semibold tracking-[-0.03em] text-[#20252D] leading-[1.08]"
+              style={{ fontSize: 'clamp(2.1rem, 3.8vw, 3.3rem)' }}
             >
               Clear thinking. Thoughtful execution.
             </h2>
           </motion.div>
 
-          <div className="mt-14 grid grid-cols-1 border-t border-l border-white/10 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
             {PROCESS_STAGES.map((stage, idx) => (
               <motion.div
                 key={stage.number}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
-                className="flex flex-col justify-between border-r border-b border-white/10 bg-[#08090B] p-7 md:p-8 transition-colors hover:bg-[#101217]"
+                transition={{ duration: 0.45, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                className="flex flex-col justify-between rounded-[6px] border border-[#DDDAD0] bg-white p-7"
               >
-                <span className="font-mono text-3xl font-semibold text-[#2864FF] tabular-nums">
+                <span className="font-mono text-3xl font-semibold text-[#3563E9] tabular-nums">
                   {stage.number}
                 </span>
-                <div className="mt-12">
-                  <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-[#F5F6F8]">
+                <div className="mt-10">
+                  <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-[#20252D]">
                     {stage.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#969CA8]">
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#565E6B]">
                     {stage.description}
                   </p>
                 </div>
@@ -55,25 +55,25 @@ export function ProcessSection() {
         </div>
       </section>
 
-      {/* Section 07: Why Choose NicheSynthesis */}
+      {/* Section 07: Why Choose NicheSynthesis (Deep charcoal 30% contrast band) */}
       <section
         id="why-us"
-        className="relative border-t border-white/10 bg-[#101217] py-24 md:py-32"
+        className="relative bg-[#20252D] py-24 text-[#F3F2EE] md:py-28"
       >
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <motion.div
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-5"
             >
-              <p className="font-mono text-xs tracking-[0.16em] text-[#969CA8] uppercase">
+              <p className="font-mono text-xs tracking-[0.16em] text-[#B5BDC9] uppercase">
                 07 · Why choose NicheSynthesis
               </p>
               <h2
-                className="mt-4 font-display font-semibold tracking-[-0.03em] text-[#F5F6F8] leading-[1.08]"
+                className="mt-4 font-display font-semibold tracking-[-0.03em] text-[#F3F2EE] leading-[1.08]"
                 style={{ fontSize: 'clamp(2rem, 3.6vw, 3.1rem)' }}
               >
                 More than a service provider. A digital growth partner.
@@ -87,16 +87,16 @@ export function ProcessSection() {
                   initial={{ opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.5, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                  className="border-t border-white/12 pt-5"
+                  transition={{ duration: 0.45, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                  className="border-t border-[#F3F2EE]/14 pt-5"
                 >
-                  <span className="font-mono text-xs text-[#48DFFF] tabular-nums">
+                  <span className="font-mono text-xs text-[#3563E9] tabular-nums">
                     {item.number}
                   </span>
-                  <h3 className="mt-3 font-display text-lg font-semibold text-[#F5F6F8]">
+                  <h3 className="mt-3 font-display text-lg font-semibold text-[#F3F2EE]">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#969CA8]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#B5BDC9]">
                     {item.description}
                   </p>
                 </motion.div>

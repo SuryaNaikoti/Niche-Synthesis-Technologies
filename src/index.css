@@ -1,81 +1,51 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @theme {
-  --color-bg-primary: #08090B;
-  --color-bg-secondary: #101217;
-  --color-bg-card: #14171D;
-  --color-text-primary: #F5F6F8;
-  --color-text-secondary: #969CA8;
-  --color-accent-blue: #2864FF;
-  --color-accent-cyan: #48DFFF;
-  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
-  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-primary: #DEDBC8;
+  --color-primary-70: rgba(222, 219, 200, 0.7);
+  --color-primary-80: rgba(225, 224, 204, 0.8);
+  --font-serif: "Instrument Serif", serif;
+  --font-sans: "Almarai", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", sans-serif;
 }
 
 @layer base {
+  * {
+    font-family: "Almarai", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", sans-serif;
+  }
+
   html {
-    background-color: #08090B;
-    color: #F5F6F8;
-    font-family: var(--font-sans);
+    background-color: #000000;
+    color: #DEDBC8;
     scroll-behavior: smooth;
-    color-scheme: dark;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(222, 219, 200, 0.22) transparent;
   }
 
   body {
-    background-color: #08090B;
-    color: #F5F6F8;
+    font-family: "Almarai", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif;
+    background: var(--bg);
+    color: var(--primary);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    letter-spacing: 0.008em;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display);
-    text-wrap: balance;
-  }
-
-  :focus-visible {
-    outline: 2px solid #48DFFF;
-    outline-offset: 3px;
   }
 }
 
-.arch-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 72px 72px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
+/* Minimal custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 4px;
+  height: 4px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #08090B;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #232732;
-  border-radius: 4px;
+  background: rgba(222, 219, 200, 0.22);
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #2864FF;
+  background: rgba(222, 219, 200, 0.48);
 }

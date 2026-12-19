@@ -1,31 +1,32 @@
 import { useEffect } from 'react';
-import { HeroSection } from '../components/hero/HeroSection';
-import { AboutSection } from '../components/about/AboutSection';
-import { ServicesSection } from '../components/services/ServicesSection';
-import { ProjectsSection } from '../components/projects/ProjectsSection';
-import { ExpertiseSection } from '../components/expertise/ExpertiseSection';
-import { ProcessSection } from '../components/process/ProcessSection';
-import { ContactSection } from '../components/contact/ContactSection';
-import type { Project } from '../types/project';
+import { PrismaHero } from '../components/prisma/PrismaHero';
+import { PrismaAbout } from '../components/prisma/PrismaAbout';
+import { PrismaFeatures } from '../components/prisma/PrismaFeatures';
+import { PrismaSelectedWork } from '../components/prisma/PrismaSelectedWork';
+import { PrismaHowWeWork } from '../components/prisma/PrismaHowWeWork';
+import { PrismaWhyUs } from '../components/prisma/PrismaWhyUs';
+import { PrismaExpertise } from '../components/prisma/PrismaExpertise';
+import { PrismaFinalCTA } from '../components/prisma/PrismaFinalCTA';
+import { PrismaContact } from '../components/prisma/PrismaContact';
+import { PrismaFooter } from '../components/prisma/PrismaFooter';
 
-interface HomePageProps {
-  onOpenPreview: (project: Project) => void;
-}
-
-export function HomePage({ onOpenPreview }: HomePageProps) {
+export function HomePage() {
   useEffect(() => {
-    document.title = 'NicheSynthesis® — We Build Digital. We Grow Businesses.';
+    document.title = 'NicheSynthesis — Digital Solutions Agency | Web, Apps, Marketing & Automation';
   }, []);
 
   return (
-    <main className="bg-[#08090B]">
-      <HeroSection />
-      <AboutSection />
-      <ServicesSection />
-      <ProjectsSection onOpenPreview={onOpenPreview} />
-      <ExpertiseSection />
-      <ProcessSection />
-      <ContactSection />
+    <main className="bg-[#000000] text-[#DEDBC8]">
+      <PrismaHero />
+      <PrismaAbout />
+      <PrismaFeatures />
+      <PrismaSelectedWork />
+      <PrismaHowWeWork />
+      <PrismaWhyUs />
+      <PrismaExpertise />
+      <PrismaFinalCTA />
+      <PrismaContact />
+      <PrismaFooter />
     </main>
   );
 }

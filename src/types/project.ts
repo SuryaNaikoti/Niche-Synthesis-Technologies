@@ -3,6 +3,7 @@ export interface ProjectGalleryItem {
   label: string;
   caption: string;
   image: string;
+  device?: 'desktop' | 'mobile';
 }
 
 export interface Project {
@@ -11,13 +12,13 @@ export interface Project {
   name: string;
   category: string;
   liveUrl: string;
-  urlVerified: boolean;
-  verificationNote?: string;
   shortDescription: string;
+  workDelivered: string;
   overview: string;
+  challenge: string;
   businessRequirements: string[];
+  solution: string;
   servicesProvided: string[];
-  approach: string;
   technologies: string[];
   coverImage: string;
   gallery: ProjectGalleryItem[];
@@ -42,7 +43,6 @@ export interface ServiceDivision {
 export interface TechnologyCategory {
   id: string;
   title: string;
-  description: string;
   items: string[];
 }
 

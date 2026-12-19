@@ -2,22 +2,22 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
-import { Navbar } from './components/navigation/Navbar';
-import { Footer } from './components/footer/Footer';
+import { PrismaPageNav } from './components/prisma/PrismaPageNav';
+import { PrismaFooter } from './components/prisma/PrismaFooter';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { ServiceDetailPage } from './pages/ServiceDetailPage';
+import { WorkPage } from './pages/WorkPage';
 import { ProjectCaseStudyPage } from './pages/ProjectCaseStudyPage';
+import { ExpertisePage } from './pages/ExpertisePage';
 import { ContactPage } from './pages/ContactPage';
 import { LegalPage } from './pages/LegalPage';
-import { LivePreviewModal } from './components/previews/LivePreviewModal';
 import { FloatingWhatsApp } from './components/ui/FloatingWhatsApp';
 import { ErrorBoundary } from './components/ui/ErrorBoundary';
-import type { Project } from './types/project';
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -36,37 +36,48 @@ function ScrollManager() {
   return null;
 }
 
-export default function App() {
-  const [previewProject, setPreviewProject] = useState<Project | null>(null);
+function AppShell() {
+  const { pathname } = useLocation();
+  const isHome = pathname === '/';
 
+  if (isHome) {
+    return (
+      <div className="min-h-screen bg-[#000000] text-[#DEDBC8]">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+        </Routes>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-[#000000] text-[#DEDBC8]">
+      <PrismaPageNav />
+      <Routes>
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/services" element={<ServicesPage />} />
+        <Route path="/services/:slug" element={<ServiceDetailPage />} />
+        <Route path="/work" element={<WorkPage />} />
+        <Route path="/projects/:slug" element={<ProjectCaseStudyPage />} />
+        <Route path="/expertise" element={<ExpertisePage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/privacy" element={<LegalPage type="privacy" />} />
+        <Route path="/terms" element={<LegalPage type="terms" />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+      <PrismaFooter />
+      <FloatingWhatsApp />
+    </div>
+  );
+}
+
+export default function App() {
   return (
     <ErrorBoundary>
       <MotionConfig reducedMotion="user">
         <BrowserRouter>
           <ScrollManager />
-          <div className="min-h-screen bg-[#08090B] text-[#F5F6F8]">
-            <Navbar />
-            <Routes>
-              <Route path="/" element={<HomePage onOpenPreview={setPreviewProject} />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/services" element={<ServicesPage />} />
-              <Route path="/services/:slug" element={<ServiceDetailPage />} />
-              <Route
-                path="/projects/:slug"
-                element={<ProjectCaseStudyPage onOpenPreview={setPreviewProject} />}
-              />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="/privacy" element={<LegalPage type="privacy" />} />
-              <Route path="/terms" element={<LegalPage type="terms" />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-            <Footer />
-            <FloatingWhatsApp />
-            <LivePreviewModal
-              project={previewProject}
-              onClose={() => setPreviewProject(null)}
-            />
-          </div>
+          <AppShell />
         </BrowserRouter>
       </MotionConfig>
     </ErrorBoundary>

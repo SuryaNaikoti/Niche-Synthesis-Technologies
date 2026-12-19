@@ -29,7 +29,7 @@ export function ContactSection() {
   const [copied, setCopied] = useState(false);
 
   const directWhatsAppUrl = buildWhatsAppUrl(
-    'Hello NicheSynthesis, I would like to book a free consultation.',
+    'Hello NicheSynthesis, I would like to discuss a project.',
   );
   const linkedinHref = getSafeExternalUrl(siteConfig.linkedinUrl);
   const instagramHref = getSafeExternalUrl(siteConfig.instagramUrl);
@@ -50,7 +50,6 @@ export function ContactSection() {
     const url = buildWhatsAppUrl(message);
     setPrepared({ url, message });
 
-    // Open WhatsApp via a temporary anchor click (respects popup policies safely)
     const link = document.createElement('a');
     link.href = url;
     link.target = '_blank';
@@ -74,66 +73,53 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative border-t border-white/10 bg-[#08090B] py-24 md:py-32"
+      className="relative bg-[#F3F2EE] py-24 md:py-28"
     >
       <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
-        <div className="grid grid-cols-1 gap-16 lg:grid-cols-12">
-          {/* Left WhatsApp-first conversion copy */}
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-col justify-between lg:col-span-5"
           >
             <div>
-              <p className="font-mono text-xs tracking-[0.16em] text-[#969CA8] uppercase">
+              <p className="font-mono text-xs tracking-[0.16em] text-[#565E6B] uppercase">
                 08 · Contact
               </p>
               <h2
-                className="mt-5 font-display font-semibold tracking-[-0.035em] text-[#F5F6F8] leading-[0.98]"
-                style={{ fontSize: 'clamp(2.4rem, 4.6vw, 4.1rem)' }}
+                className="mt-4 font-display font-semibold tracking-[-0.035em] text-[#20252D] leading-[1.02]"
+                style={{ fontSize: 'clamp(2.3rem, 4.4vw, 3.8rem)' }}
               >
-                Let&apos;s discuss your <span className="text-[#2864FF]">project</span>.
+                Let&apos;s discuss your <span className="text-[#3563E9]">project</span>.
               </h2>
-              <p className="mt-6 max-w-md text-base leading-relaxed text-[#969CA8]">
-                Fill in a few details about what you need and continue straight to WhatsApp with
-                your enquiry ready to send — no waitlists, no automated ticket queues.
+              <p className="mt-5 max-w-md text-base leading-[1.7] text-[#565E6B]">
+                Share your project details below to open a formatted enquiry directly in WhatsApp.
               </p>
 
-              <div className="mt-9 flex flex-wrap items-center gap-3">
+              <div className="mt-8">
                 <a
                   href={directWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-[#25D366] px-5 py-3 text-sm font-semibold text-[#06110A] hover:bg-[#1fc25b] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 rounded-[4px] bg-[#20252D] px-5 py-3 text-sm font-semibold text-[#F3F2EE] hover:bg-[#3563E9] transition-colors whitespace-nowrap"
                 >
-                  <MessageCircle className="h-4 w-4" />
+                  <MessageCircle className="h-4 w-4 text-[#25D366]" />
                   Message Us on WhatsApp
-                </a>
-                <a
-                  href={buildWhatsAppUrl(
-                    'Hello NicheSynthesis, I would like to get a free consultation.',
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-white/15 bg-[#101217] px-5 py-3 text-sm font-medium text-[#F5F6F8] hover:border-[#48DFFF]/60 transition-colors whitespace-nowrap"
-                >
-                  Get a Free Consultation
-                  <ArrowUpRight className="h-4 w-4" />
                 </a>
               </div>
 
-              <div className="mt-10 space-y-3 border-t border-white/10 pt-7">
-                <p className="font-mono text-xs tracking-[0.14em] text-[#969CA8] uppercase">
-                  Talk to our team
+              <div className="mt-10 space-y-3 border-t border-[#DDDAD0] pt-7">
+                <p className="font-mono text-xs tracking-[0.14em] text-[#565E6B] uppercase">
+                  Direct Contact
                 </p>
                 <div className="flex flex-col items-start gap-2.5 text-sm">
                   <a
                     href={directWhatsAppUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2.5 text-[#F5F6F8] hover:text-[#48DFFF] transition-colors font-mono tabular-nums"
+                    className="inline-flex items-center gap-2.5 font-mono text-[#20252D] hover:text-[#3563E9] transition-colors tabular-nums"
                   >
                     <MessageCircle className="h-4 w-4 text-[#25D366]" />
                     {siteConfig.whatsappDisplay}
@@ -141,9 +127,9 @@ export function ContactSection() {
                   {siteConfig.businessEmail && (
                     <a
                       href={`mailto:${siteConfig.businessEmail}`}
-                      className="inline-flex items-center gap-2.5 text-[#F5F6F8] hover:text-[#48DFFF] transition-colors"
+                      className="inline-flex items-center gap-2.5 text-[#20252D] hover:text-[#3563E9] transition-colors"
                     >
-                      <Mail className="h-4 w-4 text-[#48DFFF]" />
+                      <Mail className="h-4 w-4 text-[#3563E9]" />
                       {siteConfig.businessEmail}
                     </a>
                   )}
@@ -152,9 +138,9 @@ export function ContactSection() {
                       href={linkedinHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2.5 text-[#F5F6F8] hover:text-[#48DFFF] transition-colors"
+                      className="inline-flex items-center gap-2.5 text-[#20252D] hover:text-[#3563E9] transition-colors"
                     >
-                      <Linkedin className="h-4 w-4 text-[#48DFFF]" />
+                      <Linkedin className="h-4 w-4 text-[#3563E9]" />
                       LinkedIn
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
@@ -164,9 +150,9 @@ export function ContactSection() {
                       href={instagramHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2.5 text-[#F5F6F8] hover:text-[#48DFFF] transition-colors"
+                      className="inline-flex items-center gap-2.5 text-[#20252D] hover:text-[#3563E9] transition-colors"
                     >
-                      <Instagram className="h-4 w-4 text-[#48DFFF]" />
+                      <Instagram className="h-4 w-4 text-[#3563E9]" />
                       Instagram
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
@@ -175,36 +161,35 @@ export function ContactSection() {
               </div>
             </div>
 
-            <p className="mt-12 border-t border-white/10 pt-6 text-xs text-[#969CA8]">
+            <p className="mt-10 border-t border-[#DDDAD0] pt-6 text-xs text-[#565E6B]">
               Partnering with businesses across India and international markets.
             </p>
           </motion.div>
 
-          {/* Right WhatsApp enquiry form */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.55, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7"
           >
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="border border-white/10 bg-[#101217] p-6 sm:p-9"
+              className="rounded-[6px] border border-[#DDDAD0] bg-white p-6 shadow-sm shadow-[#20252D]/[0.04] sm:p-9"
             >
-              <div className="mb-7 border-b border-white/10 pb-5">
-                <h3 className="font-display text-xl font-semibold text-[#F5F6F8]">
+              <div className="mb-7 border-b border-[#E6E3DA] pb-5">
+                <h3 className="font-display text-xl font-semibold text-[#20252D]">
                   Start a Project
                 </h3>
-                <p className="mt-1.5 text-sm text-[#969CA8]">
+                <p className="mt-1.5 text-sm text-[#565E6B]">
                   Submitting prepares a formatted enquiry and opens WhatsApp directly.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="wa-name" className="block text-xs font-medium text-[#969CA8]">
+                  <label htmlFor="wa-name" className="block text-xs font-semibold text-[#20252D]">
                     Full Name *
                   </label>
                   <input
@@ -215,12 +200,12 @@ export function ContactSection() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Your full name"
-                    className="mt-2 w-full border border-white/12 bg-[#08090B] px-4 py-3 text-sm text-[#F5F6F8] placeholder:text-[#969CA8]/45 focus:border-[#2864FF] focus:outline-none transition-colors"
+                    className="mt-2 w-full rounded-[4px] border border-[#D4D0C5] bg-[#F9F8F5] px-4 py-3 text-sm text-[#20252D] placeholder:text-[#868D98] focus:border-[#3563E9] focus:bg-white focus:outline-none transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="wa-email" className="block text-xs font-medium text-[#969CA8]">
+                  <label htmlFor="wa-email" className="block text-xs font-semibold text-[#20252D]">
                     Email Address *
                   </label>
                   <input
@@ -231,12 +216,12 @@ export function ContactSection() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@company.com"
-                    className="mt-2 w-full border border-white/12 bg-[#08090B] px-4 py-3 text-sm text-[#F5F6F8] placeholder:text-[#969CA8]/45 focus:border-[#2864FF] focus:outline-none transition-colors"
+                    className="mt-2 w-full rounded-[4px] border border-[#D4D0C5] bg-[#F9F8F5] px-4 py-3 text-sm text-[#20252D] placeholder:text-[#868D98] focus:border-[#3563E9] focus:bg-white focus:outline-none transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="wa-business" className="block text-xs font-medium text-[#969CA8]">
+                  <label htmlFor="wa-business" className="block text-xs font-semibold text-[#20252D]">
                     Business Name (optional)
                   </label>
                   <input
@@ -246,22 +231,22 @@ export function ContactSection() {
                     value={businessName}
                     onChange={(e) => setBusinessName(e.target.value)}
                     placeholder="Company or brand name"
-                    className="mt-2 w-full border border-white/12 bg-[#08090B] px-4 py-3 text-sm text-[#F5F6F8] placeholder:text-[#969CA8]/45 focus:border-[#2864FF] focus:outline-none transition-colors"
+                    className="mt-2 w-full rounded-[4px] border border-[#D4D0C5] bg-[#F9F8F5] px-4 py-3 text-sm text-[#20252D] placeholder:text-[#868D98] focus:border-[#3563E9] focus:bg-white focus:outline-none transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="wa-service" className="block text-xs font-medium text-[#969CA8]">
+                  <label htmlFor="wa-service" className="block text-xs font-semibold text-[#20252D]">
                     Service Required *
                   </label>
                   <select
                     id="wa-service"
                     value={service}
                     onChange={(e) => setService(e.target.value)}
-                    className="mt-2 w-full border border-white/12 bg-[#08090B] px-4 py-3 text-sm text-[#F5F6F8] focus:border-[#2864FF] focus:outline-none transition-colors"
+                    className="mt-2 w-full rounded-[4px] border border-[#D4D0C5] bg-[#F9F8F5] px-4 py-3 text-sm text-[#20252D] focus:border-[#3563E9] focus:bg-white focus:outline-none transition-colors"
                   >
                     {SERVICE_OPTIONS.map((opt) => (
-                      <option key={opt} value={opt} className="bg-[#08090B]">
+                      <option key={opt} value={opt} className="bg-white text-[#20252D]">
                         {opt}
                       </option>
                     ))}
@@ -270,7 +255,7 @@ export function ContactSection() {
               </div>
 
               <div className="mt-5">
-                <label htmlFor="wa-description" className="block text-xs font-medium text-[#969CA8]">
+                <label htmlFor="wa-description" className="block text-xs font-semibold text-[#20252D]">
                   Project Description *
                 </label>
                 <textarea
@@ -281,16 +266,16 @@ export function ContactSection() {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Tell us about your website, campaign, or business goals..."
-                  className="mt-2 w-full resize-y border border-white/12 bg-[#08090B] px-4 py-3 text-sm leading-relaxed text-[#F5F6F8] placeholder:text-[#969CA8]/45 focus:border-[#2864FF] focus:outline-none transition-colors"
+                  className="mt-2 w-full resize-y rounded-[4px] border border-[#D4D0C5] bg-[#F9F8F5] px-4 py-3 text-sm leading-relaxed text-[#20252D] placeholder:text-[#868D98] focus:border-[#3563E9] focus:bg-white focus:outline-none transition-colors"
                 />
               </div>
 
               {error && (
                 <div
                   role="alert"
-                  className="mt-5 flex items-start gap-2.5 border border-red-400/35 bg-red-500/10 p-4 text-sm text-red-100"
+                  className="mt-5 flex items-start gap-2.5 rounded-[4px] border border-red-300 bg-red-50 p-4 text-sm text-red-800"
                 >
-                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-300" />
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
                   <span>{error}</span>
                 </div>
               )}
@@ -298,16 +283,16 @@ export function ContactSection() {
               {prepared && (
                 <div
                   role="status"
-                  className="mt-5 border border-[#25D366]/40 bg-[#0D1612] p-5 text-sm"
+                  className="mt-5 rounded-[4px] border border-[#3563E9]/30 bg-[#F3F2EE] p-5 text-sm"
                 >
-                  <p className="font-medium text-[#F5F6F8]">
+                  <p className="font-semibold text-[#20252D]">
                     Your enquiry is ready for WhatsApp.
                   </p>
-                  <p className="mt-1 text-xs text-[#969CA8]">
+                  <p className="mt-1 text-xs text-[#565E6B]">
                     If WhatsApp didn&apos;t open automatically, click the button below or copy the
                     message.
                   </p>
-                  <pre className="mt-4 max-h-40 overflow-auto whitespace-pre-wrap border border-white/10 bg-[#08090B] p-3 font-mono text-xs text-[#F5F6F8]/90">
+                  <pre className="mt-4 max-h-40 overflow-auto whitespace-pre-wrap rounded-[4px] border border-[#DDDAD0] bg-white p-3 font-mono text-xs text-[#20252D]">
                     {prepared.message}
                   </pre>
                   <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -315,17 +300,21 @@ export function ContactSection() {
                       href={prepared.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 bg-[#25D366] px-4 py-2 text-xs font-semibold text-[#06110A] hover:bg-[#1fc25b] transition-colors"
+                      className="inline-flex items-center gap-2 rounded-[4px] bg-[#20252D] px-4 py-2 text-xs font-semibold text-[#F3F2EE] hover:bg-[#3563E9] transition-colors"
                     >
-                      <MessageCircle className="h-3.5 w-3.5" />
+                      <MessageCircle className="h-3.5 w-3.5 text-[#25D366]" />
                       Open WhatsApp Enquiry
                     </a>
                     <button
                       type="button"
                       onClick={handleCopy}
-                      className="inline-flex items-center gap-1.5 border border-white/15 px-3.5 py-2 text-xs font-medium text-[#F5F6F8] hover:border-white/30 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#D4D0C5] bg-white px-3.5 py-2 text-xs font-medium text-[#20252D] hover:border-[#3563E9] transition-colors cursor-pointer"
                     >
-                      {copied ? <Check className="h-3.5 w-3.5 text-[#48DFFF]" /> : <Copy className="h-3.5 w-3.5" />}
+                      {copied ? (
+                        <Check className="h-3.5 w-3.5 text-[#3563E9]" />
+                      ) : (
+                        <Copy className="h-3.5 w-3.5" />
+                      )}
                       {copied ? 'Copied' : 'Copy Message'}
                     </button>
                   </div>
@@ -335,12 +324,12 @@ export function ContactSection() {
               <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-2 bg-[#2864FF] px-7 py-3 text-sm font-semibold tracking-[0.02em] text-white hover:bg-[#1f54df] transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 rounded-[4px] bg-[#3563E9] px-7 py-3.5 text-sm font-semibold tracking-[0.01em] text-white hover:bg-[#2952C9] transition-colors cursor-pointer"
                 >
                   <MessageCircle className="h-4 w-4" />
                   Continue to WhatsApp
                 </button>
-                <span className="text-xs text-[#969CA8]">
+                <span className="text-xs text-[#565E6B]">
                   Direct to {siteConfig.whatsappDisplay}
                 </span>
               </div>

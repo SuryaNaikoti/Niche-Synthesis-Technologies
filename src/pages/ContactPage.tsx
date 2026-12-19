@@ -1,14 +1,20 @@
 import { useEffect } from 'react';
-import { ContactSection } from '../components/contact/ContactSection';
+import { PrismaContact } from '../components/prisma/PrismaContact';
+import { applyPageSeo } from '../lib/seo';
 
 export function ContactPage() {
   useEffect(() => {
-    document.title = 'Contact — NicheSynthesis®';
+    applyPageSeo({
+      title: 'Contact — NicheSynthesis',
+      description:
+        'Start a project with NicheSynthesis. Reach us directly on WhatsApp or submit a project inquiry brief.',
+      path: '/contact',
+    });
   }, []);
 
   return (
-    <main className="min-h-screen bg-[#08090B] pt-20">
-      <ContactSection />
+    <main className="bg-[#000000] text-[#DEDBC8]">
+      <PrismaContact />
     </main>
   );
 }

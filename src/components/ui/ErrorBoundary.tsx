@@ -20,15 +20,15 @@ export class ErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-screen flex-col items-center justify-center bg-[#08090B] px-6 text-center text-[#F4F5F7]">
-          <h1 className="font-display text-2xl font-semibold">Something went wrong</h1>
-          <p className="mt-3 max-w-md text-sm text-[#9298A5]">
-            Please reload the page to restore the portfolio experience.
+        <div className="flex min-h-screen flex-col items-center justify-center bg-[#000000] px-6 text-center text-[#DEDBC8]">
+          <h1 className="text-2xl font-medium">Something went wrong</h1>
+          <p className="mt-3 max-w-md text-sm text-[#9ca3af]">
+            Please reload the page to restore the website.
           </p>
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="mt-6 bg-[#2864FF] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#1f54df] transition-colors cursor-pointer"
+            className="mt-6 rounded-full bg-[#DEDBC8] px-6 py-2.5 text-sm font-medium text-black transition-opacity hover:opacity-90 cursor-pointer"
           >
             Reload Page
           </button>

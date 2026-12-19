@@ -2,24 +2,20 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight, ExternalLink, Eye } from 'lucide-react';
+import { ArrowUpRight, ExternalLink } from 'lucide-react';
 import { getOrderedProjects } from '../../data/projects';
 import type { Project } from '../../types/project';
 import { getSafeDisplayHost, getSafeExternalUrl } from '../../lib/security';
 
 gsap.registerPlugin(ScrollTrigger);
 
-interface ProjectsSectionProps {
-  onOpenPreview: (project: Project) => void;
-}
-
-function ProjectImage({ project }: { project: Project }) {
+function ProjectScreenshot({ project }: { project: Project }) {
   const [failed, setFailed] = useState(false);
 
   if (failed) {
     return (
-      <div className="flex h-full w-full items-center justify-center bg-[#14171D] arch-grid p-6 text-center">
-        <span className="font-display text-lg font-medium text-[#F5F6F8]">
+      <div className="flex h-full w-full items-center justify-center bg-[#E8E5DC] arch-grid-light p-6 text-center">
+        <span className="font-display text-lg font-medium text-[#20252D]">
           {project.name}
         </span>
       </div>
@@ -29,16 +25,16 @@ function ProjectImage({ project }: { project: Project }) {
   return (
     <img
       src={project.coverImage}
-      alt={`${project.name} — ${project.category}`}
-      loading="lazy"
-      referrerPolicy="no-referrer"
+      alt={`${project.name} live homepage screenshot`}
+      width={1440}
+      height={900}
       onError={() => setFailed(true)}
-      className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
+      className="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
     />
   );
 }
 
-export function ProjectsSection({ onOpenPreview }: ProjectsSectionProps) {
+export function ProjectsSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const projects = getOrderedProjects();
 
@@ -50,15 +46,15 @@ export function ProjectsSection({ onOpenPreview }: ProjectsSectionProps) {
       gsap.utils.toArray<HTMLElement>('.ns-project-card').forEach((card) => {
         gsap.fromTo(
           card,
-          { opacity: 0, y: 26 },
+          { opacity: 0, y: 18 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.7,
+            duration: 0.6,
             ease: 'power3.out',
             scrollTrigger: {
               trigger: card,
-              start: 'top 88%',
+              start: 'top 90%',
               once: true,
             },
           },
@@ -73,97 +69,84 @@ export function ProjectsSection({ onOpenPreview }: ProjectsSectionProps) {
     <section
       id="projects"
       ref={sectionRef}
-      className="relative border-t border-white/10 bg-[#08090B] py-24 md:py-32"
+      className="relative border-t border-[#DDDAD0] bg-[#F3F2EE] py-24 md:py-28"
     >
       <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
         <div className="max-w-2xl">
-          <p className="font-mono text-xs tracking-[0.16em] text-[#969CA8] uppercase">
+          <p className="font-mono text-xs tracking-[0.16em] text-[#565E6B] uppercase">
             04 · Selected projects
           </p>
           <h2
-            className="mt-4 font-display font-semibold tracking-[-0.03em] text-[#F5F6F8] leading-[1.06]"
-            style={{ fontSize: 'clamp(2.1rem, 4.2vw, 3.6rem)' }}
+            className="mt-4 font-display font-semibold tracking-[-0.03em] text-[#20252D] leading-[1.08]"
+            style={{ fontSize: 'clamp(2.1rem, 3.8vw, 3.4rem)' }}
           >
-            Built with purpose. Delivered with precision.
+            Delivered client websites.
           </h2>
-          <p className="mt-4 text-base text-[#969CA8]">
-            A selection of digital experiences and platforms developed for real businesses.
+          <p className="mt-3 text-base text-[#565E6B]">
+            Actual live websites designed, built, and launched by NicheSynthesis.
           </p>
         </div>
 
-        {/* Asymmetric editorial grid showcasing ONLY the 4 completed projects */}
-        <div className="mt-14 grid grid-cols-1 gap-7 lg:grid-cols-12">
+        {/* Consistent editorial 2-column grid for the 4 completed projects */}
+        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
           {projects.map((project, idx) => {
-            // Asymmetric rhythm: 7/5 then 5/7 on desktop
-            const spanClass =
-              idx === 0 || idx === 3 ? 'lg:col-span-7' : 'lg:col-span-5';
-            const aspectClass =
-              idx === 0 || idx === 3 ? 'aspect-[16/10]' : 'aspect-[4/3] lg:aspect-[16/12]';
             const safeUrl = getSafeExternalUrl(project.liveUrl);
 
             return (
               <article
                 key={project.id}
-                className={`ns-project-card group flex flex-col border border-white/10 bg-[#101217] transition-colors duration-300 hover:border-white/22 ${spanClass}`}
+                className="ns-project-card group flex flex-col overflow-hidden rounded-[6px] border border-[#DDDAD0] bg-white shadow-sm shadow-[#20252D]/[0.05] transition-colors duration-300 hover:border-[#20252D]/35"
               >
                 <Link
                   to={`/projects/${project.slug}`}
-                  className={`relative block overflow-hidden bg-[#0B0D12] ${aspectClass}`}
+                  className="relative block aspect-[16/10] overflow-hidden border-b border-[#E6E3DA] bg-[#EAE7DF]"
                 >
-                  <ProjectImage project={project} />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08090B]/65 via-transparent to-transparent"
-                  />
+                  <ProjectScreenshot project={project} />
                 </Link>
 
                 <div className="flex flex-1 flex-col justify-between gap-6 p-6 md:p-8">
                   <div>
-                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#969CA8]">
-                      <span className="font-mono text-[#48DFFF] tabular-nums">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#565E6B]">
+                      <span className="font-mono font-semibold text-[#3563E9] tabular-nums">
                         0{idx + 1}
                       </span>
                       <span aria-hidden="true">·</span>
                       <span>{project.category}</span>
-                      <span aria-hidden="true">·</span>
-                      <span className="font-mono">
-                        {project.urlVerified ? getSafeDisplayHost(project.liveUrl) : 'Domain check pending'}
-                      </span>
+                      {safeUrl && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span className="font-mono text-[#565E6B]">
+                            {getSafeDisplayHost(safeUrl)}
+                          </span>
+                        </>
+                      )}
                     </div>
 
                     <Link to={`/projects/${project.slug}`} className="mt-3 block">
-                      <h3 className="font-display text-2xl font-semibold tracking-[-0.025em] text-[#F5F6F8] group-hover:text-[#48DFFF] transition-colors sm:text-3xl">
+                      <h3 className="font-display text-2xl font-semibold tracking-[-0.025em] text-[#20252D] transition-colors duration-200 group-hover:text-[#3563E9] sm:text-3xl">
                         {project.name}
                       </h3>
                     </Link>
 
-                    <p className="mt-3 text-sm leading-relaxed text-[#969CA8] sm:text-[15px]">
+                    <p className="mt-3 text-sm leading-[1.68] text-[#20252D]/85 sm:text-[15px]">
                       {project.shortDescription}
                     </p>
 
-                    <p className="mt-4 font-mono text-xs text-[#969CA8]/85">
-                      {project.servicesProvided.join(' · ')}
+                    <p className="mt-3 text-xs leading-relaxed text-[#565E6B] sm:text-sm">
+                      <span className="font-mono text-[11px] font-semibold tracking-[0.06em] text-[#20252D] uppercase">
+                        Delivered:{' '}
+                      </span>
+                      {project.workDelivered}
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-4 border-t border-white/8 pt-5">
-                    {safeUrl && (
-                      <button
-                        type="button"
-                        onClick={() => onOpenPreview(project)}
-                        className="inline-flex items-center gap-1.5 bg-[#2864FF] px-4 py-2 text-xs font-semibold tracking-[0.04em] text-white hover:bg-[#1f54df] transition-colors whitespace-nowrap cursor-pointer"
-                      >
-                        <Eye className="h-3.5 w-3.5" />
-                        Live Preview
-                      </button>
-                    )}
-
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E6E3DA] pt-5">
                     <Link
                       to={`/projects/${project.slug}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#F5F6F8] hover:text-[#48DFFF] transition-colors whitespace-nowrap"
+                      className="group/cta inline-flex items-center gap-1.5 rounded-[4px] bg-[#3563E9] px-4 py-2.5 text-xs font-semibold tracking-[0.02em] text-white transition-colors hover:bg-[#2952C9] whitespace-nowrap"
                     >
-                      Case Study
-                      <ArrowUpRight className="h-3.5 w-3.5" />
+                      View Case Study
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
                     </Link>
 
                     {safeUrl && (
@@ -171,10 +154,10 @@ export function ProjectsSection({ onOpenPreview }: ProjectsSectionProps) {
                         href={safeUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-medium text-[#969CA8] hover:text-[#F5F6F8] transition-colors whitespace-nowrap ml-auto"
+                        className="group/ext inline-flex items-center gap-1.5 rounded-[4px] border border-[#D4D0C5] bg-white px-4 py-2.5 text-xs font-semibold text-[#20252D] transition-colors hover:border-[#20252D] hover:text-[#3563E9] whitespace-nowrap"
                       >
-                        Open Site
-                        <ExternalLink className="h-3.5 w-3.5" />
+                        Visit Website
+                        <ExternalLink className="h-3.5 w-3.5 transition-transform duration-200 group-hover/ext:translate-x-0.5 group-hover/ext:-translate-y-0.5" />
                       </a>
                     )}
                   </div>

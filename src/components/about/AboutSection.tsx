@@ -2,53 +2,58 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 
-const PILLARS = [
-  { index: '01', label: 'Web & Application Development', detail: 'Websites, web apps, mobile apps & custom interfaces' },
-  { index: '02', label: 'Digital Marketing', detail: 'Search, social media, paid campaigns & lead generation' },
-  { index: '03', label: 'Automation & Integration', detail: 'WhatsApp flows, email automation, CRM & API links' },
-  { index: '04', label: 'AI-Powered Solutions', detail: 'Practical chatbots, agents & workflow assistance' },
+const FOCUS_POINTS = [
+  {
+    index: '01',
+    label: 'Websites & Applications',
+    detail: 'Fast, responsive platforms engineered for real customers.',
+  },
+  {
+    index: '02',
+    label: 'Growth & Marketing',
+    detail: 'Search, social, and paid campaigns tied to enquiries.',
+  },
+  {
+    index: '03',
+    label: 'Workflow Automation',
+    detail: 'Connected WhatsApp, CRM, and practical AI tools.',
+  },
 ];
 
 export function AboutSection() {
   return (
     <section
       id="about"
-      className="relative border-t border-white/10 bg-[#0C0E13] py-24 md:py-32"
+      className="relative bg-[#F3F2EE] py-24 md:py-28"
     >
       <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
-        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16 items-stretch">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-stretch">
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-col justify-between lg:col-span-7"
           >
             <div>
-              <p className="font-mono text-xs tracking-[0.16em] text-[#969CA8] uppercase">
+              <p className="font-mono text-xs tracking-[0.16em] text-[#565E6B] uppercase">
                 02 · About NicheSynthesis
               </p>
               <h2
-                className="mt-5 font-display font-semibold tracking-[-0.03em] text-[#F5F6F8] leading-[1.06]"
-                style={{ fontSize: 'clamp(2.1rem, 4vw, 3.4rem)' }}
+                className="mt-4 font-display font-semibold tracking-[-0.03em] text-[#20252D] leading-[1.08]"
+                style={{ fontSize: 'clamp(2.1rem, 3.8vw, 3.3rem)' }}
               >
-                Technology meets business <span className="text-[#2864FF]">ambition</span>.
+                Technology meets business <span className="text-[#3563E9]">ambition</span>.
               </h2>
 
-              <div className="mt-8 max-w-[66ch] space-y-5 text-base leading-[1.72] text-[#969CA8] sm:text-lg">
-                <p className="text-[#F5F6F8]">
-                  NicheSynthesis is a digital solutions agency focused on helping businesses
-                  establish, strengthen and scale their digital presence.
+              <div className="mt-7 max-w-[60ch] space-y-5 text-base leading-[1.75] text-[#565E6B] sm:text-lg">
+                <p className="font-medium text-[#20252D]">
+                  NicheSynthesis helps businesses build credible websites, custom applications, and
+                  dependable digital growth systems.
                 </p>
                 <p>
-                  We bring together website development, application engineering, digital
-                  marketing, automation and practical AI capabilities so businesses can operate
-                  more efficiently and connect with customers effectively.
-                </p>
-                <p>
-                  Our work combines thoughtful design, dependable engineering and practical
-                  business understanding—focused on outcomes that matter rather than unnecessary
-                  complexity.
+                  We combine clear design, solid engineering, and practical business understanding—focused
+                  on measurable outcomes without unnecessary complexity.
                 </p>
               </div>
             </div>
@@ -56,7 +61,7 @@ export function AboutSection() {
             <div className="mt-10">
               <Link
                 to="/about"
-                className="inline-flex items-center gap-2 text-sm font-medium text-[#F5F6F8] hover:text-[#48DFFF] transition-colors"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#3563E9] hover:text-[#2952C9] transition-colors"
               >
                 More about NicheSynthesis
                 <ArrowUpRight className="h-4 w-4" />
@@ -65,42 +70,42 @@ export function AboutSection() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col justify-between border border-white/10 bg-[#101217] p-8 md:p-10 lg:col-span-5"
+            transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col justify-between rounded-[6px] bg-[#20252D] p-8 text-[#F3F2EE] md:p-10 lg:col-span-5"
           >
             <div>
-              <p className="font-mono text-xs tracking-[0.14em] text-[#48DFFF] uppercase">
-                Connected Agency
+              <p className="font-mono text-xs tracking-[0.14em] text-[#3563E9] uppercase">
+                How We Deliver
               </p>
-              <p className="mt-3 font-display text-2xl font-medium tracking-[-0.02em] text-[#F5F6F8]">
-                Four disciplines. One accountable team.
+              <p className="mt-3 font-display text-2xl font-medium tracking-[-0.02em] text-[#F3F2EE]">
+                One accountable digital partner.
               </p>
             </div>
 
-            <div className="my-8 divide-y divide-white/10 border-t border-b border-white/10">
-              {PILLARS.map((pillar) => (
-                <div key={pillar.index} className="flex items-start gap-4 py-4">
-                  <span className="font-mono text-xs text-[#48DFFF] tabular-nums pt-1">
-                    {pillar.index}
+            <div className="my-7 divide-y divide-[#F3F2EE]/12 border-t border-b border-[#F3F2EE]/12">
+              {FOCUS_POINTS.map((point) => (
+                <div key={point.index} className="flex items-start gap-4 py-4">
+                  <span className="font-mono text-xs text-[#3563E9] tabular-nums pt-1">
+                    {point.index}
                   </span>
                   <div>
-                    <h3 className="font-display text-sm font-semibold text-[#F5F6F8] sm:text-base">
-                      {pillar.label}
+                    <h3 className="font-display text-sm font-semibold text-[#F3F2EE] sm:text-base">
+                      {point.label}
                     </h3>
-                    <p className="mt-0.5 text-xs leading-relaxed text-[#969CA8]">
-                      {pillar.detail}
+                    <p className="mt-0.5 text-xs leading-relaxed text-[#B5BDC9]">
+                      {point.detail}
                     </p>
                   </div>
                 </div>
               ))}
             </div>
 
-            <p className="text-xs text-[#969CA8]">
-              Partnering with SMBs, startups, established companies, and service providers across
-              India and international markets.
+            <p className="text-xs leading-relaxed text-[#B5BDC9]">
+              Working with growing businesses, startups, and service organizations across India and
+              global markets.
             </p>
           </motion.div>
         </div>
