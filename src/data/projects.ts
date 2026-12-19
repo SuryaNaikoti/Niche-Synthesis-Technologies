@@ -9,54 +9,63 @@ export const PROJECTS: Project[] = [
     id: 'sanskrit-academy',
     slug: 'sanskrit-academy',
     name: 'Sanskrit Academy',
-    category: 'Education / Language Portal',
-    liveUrl: 'https://sanskrit-academy.com/',
+    category: 'Academic Institution / Multilingual Portal',
+    liveUrl: 'https://sanskritacademy.net/',
     shortDescription:
-      'An educational portal presenting classical Sanskrit language courses, alphabet guides, and literary resources.',
+      'A multilingual institutional website for Sanskrit Academy, Osmania University, Hyderabad (est. 1954), uniting academics, research, publications, events, and an online book shop.',
     workDelivered:
-      'Website design, structured navigation across study levels and Devanagari reference pages, and static front-end implementation.',
+      'Institutional website design and development, multilingual interface (English, Sanskrit, Hindi), filterable notifications, publication store navigation, and responsive mobile layout.',
     overview:
-      'Sanskrit Academy promotes the study of classical Sanskrit language and culture through structured correspondence and in-person courses alongside openly accessible literary verses, proverbs, and grammar references.',
+      'Sanskrit Academy, Osmania University, Hyderabad (est. 1954) is an Ādarśa-Saṃskṛta-Śodha-Saṃsthāna (ASSS) under Central Sanskrit University offering M.A. in Indian Knowledge Systems, Ph.D. research, academic workshops, and 180+ scholarly publications.',
     challenge:
-      'Learners needed an organized online portal where multi-level course details, Devanagari script tables, transliterations, and English translations could be browsed together without losing typographic clarity.',
+      'The Academy needed a dignified, modern institutional portal capable of presenting academic programs, governing leadership, live notifications, events, research publications, and an online book shop across English, Sanskrit, and Hindi.',
     businessRequirements: [
-      'Organize literary verses, proverbs, and multi-level course information into clear top-level navigation.',
-      'Display Devanagari script alongside IAST transliteration and English translations reliably across browsers.',
-      'Provide straightforward pathways for prospective students to review course levels and get in touch.',
+      'Provide clear top-level access to About Us, Academics, Research, Publications, Events, Gallery, Shop, and Contact Us.',
+      'Support multilingual browsing across English, संस्कृतम् (Sanskrit), and हिन्दी (Hindi).',
+      'Surface time-sensitive Academy events, journals, and CSU notifications in a filterable updates panel.',
     ],
     solution:
-      'Designed and implemented a clear content hierarchy using dropdown navigation across Literary, Classes, About Sanskrit, and About Us sections, paired with structured reference tables for vowels, consonants, and seven progressive study levels.',
+      'Designed and implemented a responsive institutional website featuring a leadership hero carousel, structured mega-menu navigation, course registration and cart/account entry points, and a categorized Latest Notifications board.',
     servicesProvided: [
-      'Website Design',
+      'Institutional Website Design',
       'Front-End Development',
-      'Content Structure & Navigation',
+      'Multilingual UI Structure',
+      'Responsive Web Design',
     ],
-    technologies: ['HTML', 'CSS', 'JavaScript', 'jQuery', 'SHTML'],
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'Bootstrap'],
     coverImage: '/images/projects/sanskrit-academy/homepage.webp',
     gallery: [
       {
         id: 'sanskrit-homepage',
-        label: 'Homepage',
+        label: 'Homepage & Navigation',
         caption:
-          'Main portal introduction featuring classical Sanskrit verses, daily proverbs (Subhashitam), and top-level category navigation.',
+          'Institutional hero carousel with multilingual switcher (English, Sanskrit, Hindi), course registration, cart, and structured mega-menu navigation.',
         image: '/images/projects/sanskrit-academy/homepage.webp',
         device: 'desktop',
       },
       {
-        id: 'sanskrit-classes',
-        label: 'Course Levels Page',
+        id: 'sanskrit-leadership',
+        label: 'Leadership Showcase',
         caption:
-          'Seven-level curriculum breakdown covering correspondence/online and in-person Sanskrit study pathways.',
+          'Distinguished leadership cards presenting the Hon’ble Governor of Telangana, Vice-Chancellors, and Academy Director.',
         image: '/images/projects/sanskrit-academy/section-01.webp',
         device: 'desktop',
       },
       {
-        id: 'sanskrit-alphabet',
-        label: 'Alphabet Reference',
+        id: 'sanskrit-notifications',
+        label: 'Latest Notifications Board',
         caption:
-          'Categorized Devanagari vowel and consonant reference tables with transliterated pronunciation guides.',
+          'Filterable updates feed organized by All, Events, Journal, and CSU notifications with quick-read and PDF links.',
         image: '/images/projects/sanskrit-academy/section-02.webp',
         device: 'desktop',
+      },
+      {
+        id: 'sanskrit-mobile',
+        label: 'Mobile Responsive Layout',
+        caption:
+          '390px mobile viewport with compact cart, language switcher, navigation drawer, and responsive hero carousel.',
+        image: '/images/projects/sanskrit-academy/mobile.webp',
+        device: 'mobile',
       },
     ],
     displayOrder: 1,
