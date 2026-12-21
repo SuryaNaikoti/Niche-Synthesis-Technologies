@@ -44,6 +44,7 @@ export function PrismaFooter() {
               <li><Link to="/services" className="hover:text-[#DEDBC8] transition-colors">Services</Link></li>
               <li><Link to="/work" className="hover:text-[#DEDBC8] transition-colors">Our Work</Link></li>
               <li><Link to="/expertise" className="hover:text-[#DEDBC8] transition-colors">Expertise</Link></li>
+              <li><Link to="/blog" className="hover:text-[#DEDBC8] transition-colors">Blog</Link></li>
               <li><Link to="/contact" className="hover:text-[#DEDBC8] transition-colors">Contact</Link></li>
             </ul>
           </div>

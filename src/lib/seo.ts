@@ -1,14 +1,30 @@
+import { getSafeCanonicalUrl, getSafeImageUrl } from './security';
+
 const SITE_ORIGIN = 'https://nichesynthesis.online';
 
 interface PageSeoOptions {
   title: string;
   description: string;
   path: string;
+  canonicalUrl?: string;
+  robots?: string;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
 }
 
-export function applyPageSeo({ title, description, path }: PageSeoOptions): void {
+export function applyPageSeo({
+  title,
+  description,
+  path,
+  canonicalUrl: explicitCanonical,
+  robots = 'index, follow',
+  ogType = 'website',
+  ogImage,
+}: PageSeoOptions): void {
   document.title = title;
-  const canonicalUrl = `${SITE_ORIGIN}${path.startsWith('/') ? path : `/${path}`}`;
+  const defaultCanonical = `${SITE_ORIGIN}${path.startsWith('/') ? path : `/${path}`}`;
+  const canonicalUrl = getSafeCanonicalUrl(explicitCanonical, defaultCanonical);
+  const safeOgImage = getSafeImageUrl(ogImage);
 
   const setMeta = (selector: string, attr: string, value: string) => {
     let el = document.querySelector(selector);
@@ -27,11 +43,21 @@ export function applyPageSeo({ title, description, path }: PageSeoOptions): void
   };
 
   setMeta('meta[name="description"]', 'content', description);
+  setMeta('meta[name="robots"]', 'content', robots);
+  setMeta('meta[property="og:type"]', 'content', ogType);
   setMeta('meta[property="og:title"]', 'content', title);
   setMeta('meta[property="og:description"]', 'content', description);
   setMeta('meta[property="og:url"]', 'content', canonicalUrl);
   setMeta('meta[name="twitter:title"]', 'content', title);
   setMeta('meta[name="twitter:description"]', 'content', description);
+
+  if (safeOgImage) {
+    setMeta('meta[property="og:image"]', 'content', safeOgImage);
+    setMeta('meta[name="twitter:image"]', 'content', safeOgImage);
+  } else {
+    document.querySelector('meta[property="og:image"]')?.remove();
+    document.querySelector('meta[name="twitter:image"]')?.remove();
+  }
 
   let canonical = document.querySelector('link[rel="canonical"]');
   if (!canonical) {
