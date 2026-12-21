@@ -1,11 +1,16 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { describe, it } from 'node:test';
-import { getSafeCanonicalUrl, getSafeImageUrl } from '../src/lib/security.ts';
+import { CANONICAL_ORIGIN, getSafeCanonicalUrl, getSafeImageUrl } from '../src/lib/security.ts';
 import { calculateReadingTime, extractTableOfContents, parseSafeBlocks } from '../src/lib/cms/content.ts';
 import { ARTICLE_STATUS_TRANSITIONS } from '../src/types/cms.ts';
 import { escapeHtml, renderMarkdownBlocksToSafeHtml } from '../scripts/prerender-blog.ts';
 
-describe('URL sanitization security', () => {
+describe('URL sanitization and www canonical standardization', () => {
+  it('uses https://www.nichesynthesis.online as canonical origin', () => {
+    assert.equal(CANONICAL_ORIGIN, 'https://www.nichesynthesis.online');
+  });
+
   it('rejects javascript:, data:, vbscript:, blob:, and protocol-relative image URLs', () => {
     assert.equal(getSafeImageUrl('javascript:alert(1)'), null);
     assert.equal(getSafeImageUrl('data:image/svg+xml,<svg onload=alert(1)>'), null);
@@ -24,14 +29,38 @@ describe('URL sanitization security', () => {
     assert.equal(getSafeImageUrl('http://127.0.0.1:9199/img.png'), 'http://127.0.0.1:9199/img.png');
   });
 
-  it('validates canonical URLs and falls back on unsafe values', () => {
-    const fallback = 'https://nichesynthesis.online/blog/test-post';
+  it('normalizes non-www canonicals to www, strips tracking params and trailing slashes', () => {
+    const fallback = 'https://www.nichesynthesis.online/blog/test-post';
     assert.equal(getSafeCanonicalUrl('javascript:alert(1)', fallback), fallback);
     assert.equal(getSafeCanonicalUrl('http://example.com/post', fallback), fallback);
     assert.equal(
-      getSafeCanonicalUrl('https://nichesynthesis.online/blog/custom-canonical', fallback),
-      'https://nichesynthesis.online/blog/custom-canonical',
+      getSafeCanonicalUrl('https://nichesynthesis.online/blog/custom-canonical/?utm_source=x&fbclid=123', fallback),
+      'https://www.nichesynthesis.online/blog/custom-canonical',
     );
+    assert.equal(
+      getSafeCanonicalUrl('https://www.nichesynthesis.online/blog/custom-canonical', fallback),
+      'https://www.nichesynthesis.online/blog/custom-canonical',
+    );
+  });
+});
+
+describe('robots.txt and sitemap.xml consistency', () => {
+  it('robots.txt points to www sitemap and disallows /admin', () => {
+    const robots = fs.readFileSync('public/robots.txt', 'utf8');
+    assert.ok(robots.includes('Disallow: /admin'));
+    assert.ok(robots.includes('Sitemap: https://www.nichesynthesis.online/sitemap.xml'));
+    assert.ok(!robots.includes('https://nichesynthesis.online/'));
+  });
+
+  it('sitemap.xml contains only www HTTPS URLs, no /admin, and no duplicates', () => {
+    const xml = fs.readFileSync('public/sitemap.xml', 'utf8');
+    const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+    assert.ok(locs.length >= 17);
+    assert.equal(new Set(locs).size, locs.length, 'Duplicate URLs found in sitemap.xml');
+    for (const loc of locs) {
+      assert.ok(loc.startsWith('https://www.nichesynthesis.online/'), `Non-www URL in sitemap: ${loc}`);
+      assert.ok(!loc.includes('/admin'), `Admin URL leaked into sitemap: ${loc}`);
+    }
   });
 });
 

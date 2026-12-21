@@ -15,7 +15,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-const SITE_ORIGIN = 'https://nichesynthesis.online';
+const SITE_ORIGIN = 'https://www.nichesynthesis.online';
 
 export function escapeHtml(value: string): string {
   return value
@@ -35,6 +35,23 @@ function safeHttpsUrl(raw: string | undefined | null): string | null {
     return parsed.protocol === 'https:' ? parsed.toString() : null;
   } catch {
     return null;
+  }
+}
+
+function normalizeCanonical(raw: string | undefined | null, fallback: string): string {
+  const safe = safeHttpsUrl(raw);
+  if (!safe) return fallback;
+  try {
+    const parsed = new URL(safe);
+    if (parsed.hostname === 'nichesynthesis.online') {
+      parsed.hostname = 'www.nichesynthesis.online';
+    }
+    if (parsed.pathname.length > 1 && parsed.pathname.endsWith('/')) {
+      parsed.pathname = parsed.pathname.replace(/\/+$/, '');
+    }
+    return parsed.toString();
+  } catch {
+    return fallback;
   }
 }
 
@@ -250,23 +267,40 @@ async function main() {
     const featuredImageAlt = row.featured_image_alt?.trim() || title;
     const updatedAtRaw = row.updated_at ?? undefined;
     const defaultCanonical = `${SITE_ORIGIN}/blog/${slug}`;
-    const canonical = safeHttpsUrl(row.canonical_url) || defaultCanonical;
+    const canonical = normalizeCanonical(row.canonical_url, defaultCanonical);
 
     const jsonLd = JSON.stringify({
       '@context': 'https://schema.org',
-      '@type': 'BlogPosting',
-      headline: title,
-      description,
-      author: { '@type': 'Organization', name: authorName },
-      publisher: {
-        '@type': 'Organization',
-        name: 'Niche Synthesis Technologies',
-        url: SITE_ORIGIN,
-      },
-      datePublished: publishedAtRaw,
-      ...(updatedAtRaw ? { dateModified: updatedAtRaw } : {}),
-      mainEntityOfPage: canonical,
-      ...(featuredImage ? { image: [featuredImage] } : {}),
+      '@graph': [
+        {
+          '@type': 'BlogPosting',
+          headline: title,
+          description,
+          author: { '@type': 'Organization', name: authorName },
+          publisher: {
+            '@type': 'Organization',
+            name: 'Niche Synthesis Technologies',
+            url: `${SITE_ORIGIN}/`,
+            logo: {
+              '@type': 'ImageObject',
+              url: `${SITE_ORIGIN}/favicon.svg`,
+            },
+          },
+          datePublished: publishedAtRaw,
+          ...(updatedAtRaw ? { dateModified: updatedAtRaw } : {}),
+          mainEntityOfPage: canonical,
+          url: canonical,
+          ...(featuredImage ? { image: [featuredImage] } : {}),
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+            { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_ORIGIN}/blog` },
+            { '@type': 'ListItem', position: 3, name: title, item: canonical },
+          ],
+        },
+      ],
     }).replace(/</g, '\\u003c');
 
     const headTags = [

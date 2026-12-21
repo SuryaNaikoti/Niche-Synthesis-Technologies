@@ -7,7 +7,7 @@ import {
 } from '../lib/supabase/cms';
 import type { Article } from '../types/cms';
 import { SafeContentRenderer } from '../components/admin/SafeContentRenderer';
-import { getSafeCanonicalUrl, getSafeImageUrl } from '../lib/security';
+import { CANONICAL_ORIGIN, getSafeCanonicalUrl, getSafeImageUrl } from '../lib/security';
 import { applyPageSeo } from '../lib/seo';
 
 export function BlogArticlePage() {
@@ -57,7 +57,7 @@ export function BlogArticlePage() {
     }
 
     const safeImage = getSafeImageUrl(article.featuredImage) || undefined;
-    const defaultCanonical = `https://nichesynthesis.online/blog/${article.slug}`;
+    const defaultCanonical = `${CANONICAL_ORIGIN}/blog/${article.slug}`;
     const canonical = getSafeCanonicalUrl(article.canonicalUrl, defaultCanonical);
 
     applyPageSeo({
@@ -69,7 +69,7 @@ export function BlogArticlePage() {
       ogImage: safeImage,
     });
 
-    // Inject BlogPosting JSON-LD safely via textContent
+    // Inject BlogPosting + BreadcrumbList JSON-LD safely via textContent
     const scriptId = 'ns-blog-posting-jsonld';
     document.getElementById(scriptId)?.remove();
     const script = document.createElement('script');
@@ -77,22 +77,39 @@ export function BlogArticlePage() {
     script.type = 'application/ld+json';
     script.textContent = JSON.stringify({
       '@context': 'https://schema.org',
-      '@type': 'BlogPosting',
-      headline: article.title,
-      description: article.metaDescription || article.excerpt,
-      author: {
-        '@type': 'Organization',
-        name: article.authorName || 'Niche Synthesis Editorial Team',
-      },
-      publisher: {
-        '@type': 'Organization',
-        name: 'Niche Synthesis Technologies',
-        url: 'https://nichesynthesis.online',
-      },
-      datePublished: article.publishedAt ?? undefined,
-      dateModified: article.updatedAt ?? undefined,
-      mainEntityOfPage: canonical,
-      ...(safeImage ? { image: [safeImage] } : {}),
+      '@graph': [
+        {
+          '@type': 'BlogPosting',
+          headline: article.title,
+          description: article.metaDescription || article.excerpt,
+          author: {
+            '@type': 'Organization',
+            name: article.authorName || 'Niche Synthesis Editorial Team',
+          },
+          publisher: {
+            '@type': 'Organization',
+            name: 'Niche Synthesis Technologies',
+            url: `${CANONICAL_ORIGIN}/`,
+            logo: {
+              '@type': 'ImageObject',
+              url: `${CANONICAL_ORIGIN}/favicon.svg`,
+            },
+          },
+          datePublished: article.publishedAt ?? undefined,
+          dateModified: article.updatedAt ?? undefined,
+          mainEntityOfPage: canonical,
+          url: canonical,
+          ...(safeImage ? { image: [safeImage] } : {}),
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${CANONICAL_ORIGIN}/` },
+            { '@type': 'ListItem', position: 2, name: 'Blog', item: `${CANONICAL_ORIGIN}/blog` },
+            { '@type': 'ListItem', position: 3, name: article.title, item: canonical },
+          ],
+        },
+      ],
     });
     document.head.appendChild(script);
 

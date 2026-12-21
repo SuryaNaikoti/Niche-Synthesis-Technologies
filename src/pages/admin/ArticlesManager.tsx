@@ -642,7 +642,7 @@ export function ArticlesManager({
                   type="url"
                   value={draft.canonicalUrl || ''}
                   onChange={(e) => setDraft({ ...draft, canonicalUrl: e.target.value })}
-                  placeholder={`https://nichesynthesis.online/blog/${draft.slug || 'article-slug'}`}
+                  placeholder={`https://www.nichesynthesis.online/blog/${draft.slug || 'article-slug'}`}
                   className="w-full rounded-lg border border-[#262626] bg-[#050505] px-3 py-2 text-xs text-[#DEDBC8]"
                 />
               </div>

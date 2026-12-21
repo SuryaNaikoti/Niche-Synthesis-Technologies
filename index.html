@@ -11,9 +11,9 @@
     <meta name="theme-color" content="#000000" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="canonical" href="https://nichesynthesis.online/" />
+    <link rel="canonical" href="https://www.nichesynthesis.online/" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://nichesynthesis.online/" />
+    <meta property="og:url" content="https://www.nichesynthesis.online/" />
     <meta property="og:site_name" content="NicheSynthesis" />
     <meta property="og:title" content="NicheSynthesis — We Build Digital. We Grow Businesses." />
     <meta
@@ -35,11 +35,32 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "NicheSynthesis",
-        "slogan": "We build digital. We grow businesses.",
-        "description": "A digital solutions agency offering website design and development, application development, digital marketing, lead generation, business automation, and AI automation.",
-        "areaServed": ["IN", "Worldwide"]
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.nichesynthesis.online/#organization",
+            "name": "Niche Synthesis Technologies",
+            "url": "https://www.nichesynthesis.online/",
+            "logo": "https://www.nichesynthesis.online/favicon.svg",
+            "slogan": "We build digital. We grow businesses.",
+            "description": "A digital solutions agency offering website design and development, application development, digital marketing, lead generation, business automation, and AI automation.",
+            "areaServed": ["IN", "Worldwide"],
+            "email": "surya@nichesynthesis.online",
+            "sameAs": [
+              "https://in.linkedin.com/company/suryan-naikoti",
+              "https://www.instagram.com/nichesynthesis/"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.nichesynthesis.online/#website",
+            "name": "Niche Synthesis Technologies",
+            "url": "https://www.nichesynthesis.online/",
+            "publisher": {
+              "@id": "https://www.nichesynthesis.online/#organization"
+            }
+          }
+        ]
       }
     </script>
   </head>

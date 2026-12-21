@@ -1,3 +1,8 @@
+export const CANONICAL_ORIGIN = 'https://www.nichesynthesis.online';
+const APEX_HOST = 'nichesynthesis.online';
+const CANONICAL_HOST = 'www.nichesynthesis.online';
+const TRACKING_PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'fbclid', 'gclid', 'msclkid'];
+
 export function getSafeExternalUrl(raw: string | null | undefined): string | null {
   if (!raw || typeof raw !== 'string') return null;
   const trimmed = raw.trim();
@@ -43,15 +48,35 @@ export function getSafeImageUrl(raw: string | null | undefined): string | null {
   }
 }
 
+/**
+ * Normalizes and validates canonical URLs:
+ * - Enforces HTTPS + www.nichesynthesis.online when targeting the Niche Synthesis domain
+ * - Strips known tracking parameters (utm_*, fbclid, gclid, msclkid)
+ * - Removes trailing slashes on non-root paths
+ */
 export function getSafeCanonicalUrl(
   raw: string | null | undefined,
   fallbackUrl: string,
 ): string {
   const safe = getSafeImageUrl(raw);
-  if (safe && safe.startsWith('https://')) {
-    return safe;
+  if (!safe || !safe.startsWith('https://')) {
+    return fallbackUrl;
   }
-  return fallbackUrl;
+  try {
+    const parsed = new URL(safe);
+    if (parsed.hostname === APEX_HOST) {
+      parsed.hostname = CANONICAL_HOST;
+    }
+    for (const param of TRACKING_PARAMS) {
+      parsed.searchParams.delete(param);
+    }
+    if (parsed.pathname.length > 1 && parsed.pathname.endsWith('/')) {
+      parsed.pathname = parsed.pathname.replace(/\/+$/, '');
+    }
+    return parsed.toString();
+  } catch {
+    return fallbackUrl;
+  }
 }
 
 export function getSafeDisplayHost(raw: string | null | undefined): string {

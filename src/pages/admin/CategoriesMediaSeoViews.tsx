@@ -493,7 +493,7 @@ export function EditorialSettingsView({
     settings?.defaultAuthorName || 'Niche Synthesis Editorial Team',
   );
   const [siteOrigin, setSiteOrigin] = useState(
-    settings?.siteOrigin || 'https://nichesynthesis.online',
+    settings?.siteOrigin || 'https://www.nichesynthesis.online',
   );
   const [defaultOgImage, setDefaultOgImage] = useState(settings?.defaultOgImage || '');
   const [autoReadingTimeWpm, setAutoReadingTimeWpm] = useState(
@@ -517,7 +517,7 @@ export function EditorialSettingsView({
     try {
       await saveEditorialSettings(actorUid, {
         defaultAuthorName: defaultAuthorName.trim() || 'Niche Synthesis Editorial Team',
-        siteOrigin: siteOrigin.trim() || 'https://nichesynthesis.online',
+        siteOrigin: siteOrigin.trim() || 'https://www.nichesynthesis.online',
         defaultOgImage: defaultOgImage.trim(),
         autoReadingTimeWpm: Math.max(120, Math.min(400, Number(autoReadingTimeWpm) || 220)),
       });

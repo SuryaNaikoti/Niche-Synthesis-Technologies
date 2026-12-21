@@ -1,6 +1,12 @@
-import { getSafeCanonicalUrl, getSafeImageUrl } from './security';
+import { CANONICAL_ORIGIN, getSafeCanonicalUrl, getSafeImageUrl } from './security';
 
-const SITE_ORIGIN = 'https://nichesynthesis.online';
+export const SITE_ORIGIN = CANONICAL_ORIGIN;
+
+export function buildCanonicalUrl(path: string): string {
+  if (!path || path === '/') return `${SITE_ORIGIN}/`;
+  const normalized = path.startsWith('/') ? path : `/${path}`;
+  return `${SITE_ORIGIN}${normalized.replace(/\/+$/, '')}`;
+}
 
 interface PageSeoOptions {
   title: string;

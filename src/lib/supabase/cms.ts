@@ -142,7 +142,7 @@ function mapSettings(row: Record<string, unknown>): EditorialSettings {
   return {
     id: String(row.id),
     defaultAuthorName: String(row.default_author_name ?? 'Niche Synthesis Editorial Team'),
-    siteOrigin: String(row.site_origin ?? 'https://nichesynthesis.online'),
+    siteOrigin: String(row.site_origin ?? 'https://www.nichesynthesis.online'),
     defaultOgImage: String(row.default_og_image ?? ''),
     autoReadingTimeWpm: typeof row.auto_reading_time_wpm === 'number' ? row.auto_reading_time_wpm : 220,
     updatedAt: row.updated_at ? String(row.updated_at) : null,
